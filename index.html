@@ -627,21 +627,32 @@ select option{background:#12152a;color:var(--ink)}
 .rbar i.low{background:var(--bad)}
 .rcard{padding:28px 20px}
 @media(max-width:600px){.mem{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hang{grid-template-columns:96px minmax(0,1fr);gap:12px}.hl{min-width:22px;height:36px;font-size:20px}.kb{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.key{min-height:44px;font-size:17px}.bub{max-width:94%}.txi{width:54px;height:54px;font-size:34px}.gend .pri{flex:1}}
-/* listening button (1.10.1) */
-.plays:has(.spkb){gap:28px;margin:26px 0 20px;align-items:center}
-.play.spkb{width:112px;height:112px;border-radius:50%;padding:0;justify-content:center;position:relative;background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--lc) 45%,#fff) 0,var(--lc) 46%,var(--lcd) 100%);box-shadow:0 20px 44px -14px var(--lc),inset 0 2px 0 rgba(255,255,255,.28),inset 0 -6px 14px rgba(0,0,0,.18);transition:transform .15s,filter .15s}
-.play.spkb:hover{transform:scale(1.05);filter:brightness(1.06)}
-.play.spkb:active{transform:scale(.97)}
-.play.spkb svg{width:48px;height:48px;position:relative;z-index:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
-.play.spkb::before,.play.spkb::after{content:"";position:absolute;border-radius:50%;pointer-events:none;border:2px solid color-mix(in srgb,var(--lc) 60%,transparent)}
-.play.spkb::before{inset:-10px;opacity:.45}
-.play.spkb::after{inset:-22px;opacity:.18}
-.play.spkb.talk::before,.play.spkb.talk::after{animation:ring 1.3s ease-out infinite}
-.play.spkb.talk::after{animation-delay:.45s}
-@keyframes ring{0%{transform:scale(.88);opacity:.75}100%{transform:scale(1.28);opacity:0}}
-.play.spkb+.play.slow{width:56px;height:56px;border-radius:50%;padding:0;justify-content:center;background:rgba(255,255,255,.07);border:1px solid var(--gline);box-shadow:none}
-.play.spkb+.play.slow svg{width:26px;height:26px}
-.play.spkb+.play.slow:hover{background:rgba(255,255,255,.13)}
+/* listening button (1.10.2) */
+.plays.pbig{gap:34px;margin:26px 0 12px;align-items:flex-start}
+.pbw{display:grid;justify-items:center;gap:10px}
+.pbw small{font-size:13px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+.play.spkb{position:relative;width:124px;height:124px;border-radius:50%;padding:5px;justify-content:center;background:conic-gradient(from var(--a,0deg),var(--lc),var(--vi),color-mix(in srgb,var(--lc) 40%,#fff),var(--lc));box-shadow:0 0 0 8px color-mix(in srgb,var(--lc) 10%,transparent),0 24px 50px -16px var(--lc),0 0 60px -10px color-mix(in srgb,var(--vi) 60%,transparent);animation:spin 6s linear infinite;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.play.spkb:hover{transform:scale(1.05)}
+.play.spkb:active{transform:scale(.96)}
+.play.spkb .orb{position:relative;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 120%,color-mix(in srgb,var(--vi) 55%,transparent),transparent 60%),radial-gradient(circle at 35% 25%,color-mix(in srgb,var(--lc) 55%,#fff),var(--lc) 45%,var(--lcd));box-shadow:inset 0 -10px 24px rgba(0,0,0,.25),inset 0 3px 0 rgba(255,255,255,.3)}
+.play.spkb .orb::before{content:"";position:absolute;left:22%;right:22%;top:8%;height:30%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0));pointer-events:none}
+.play.spkb svg{width:50px;height:50px;position:relative;z-index:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3));transition:opacity .2s,transform .2s}
+.play.spkb::before,.play.spkb::after{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;border:2px solid color-mix(in srgb,var(--lc) 70%,#fff);opacity:0}
+.eq{position:absolute;z-index:1;display:flex;align-items:center;gap:5px;height:46px;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+.eq i{display:block;width:6px;height:100%;border-radius:4px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transform:scaleY(.3)}
+.play.spkb.talk svg{opacity:0;transform:scale(.6)}
+.play.spkb.talk .eq{opacity:1;transform:none}
+.play.spkb.talk .eq i{animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.6s!important}.eq i:nth-child(3){animation-delay:-.3s!important}.eq i:nth-child(4){animation-delay:-.75s!important}.eq i:nth-child(5){animation-delay:-.45s!important}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.play.spkb.talk::before,.play.spkb.talk::after{animation:ring 1.4s ease-out infinite}
+.play.spkb.talk::after{animation-delay:.5s}
+@keyframes ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+.pbw .play.slow{width:64px;height:64px;margin-top:30px;border-radius:50%;padding:0;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid var(--gline);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 10px 24px -14px rgba(0,0,0,.8);transition:transform .15s,background .15s}
+.pbw .play.slow:hover{transform:scale(1.06);background:rgba(255,255,255,.14)}
+.pbw .play.slow svg{width:28px;height:28px}
 </style>
 </head>
 <body>
@@ -1841,7 +1852,8 @@ function show(){
   const inp=ls.querySelector('input');if(inp)setTimeout(()=>inp.focus(),30);
 }
 const ready=b=>{$('#pri').disabled=!b};
-const playBtns=(text,lang,big)=>`<div class="plays"><button class="play${big?' spkb':''}" data-play="${esc(text)}" aria-label="Odsłuchaj">${SPK}${big?'':'Posłuchaj'}</button><button class="play slow" data-play="${esc(text)}" data-slow="1" aria-label="Odsłuchaj wolno">${SNAIL}${big?'':'Wolniej'}</button></div>`;
+const playBtns=(text,lang,big)=>big?`<div class="plays pbig"><div class="pbw"><button class="play spkb" data-play="${esc(text)}" aria-label="Odsłuchaj"><span class="orb">${SPK}<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span></button><small>Posłuchaj</small></div><div class="pbw"><button class="play slow" data-play="${esc(text)}" data-slow="1" aria-label="Odsłuchaj wolno">${SNAIL}</button><small>Wolniej</small></div></div>`
+  :`<div class="plays"><button class="play" data-play="${esc(text)}" aria-label="Odsłuchaj">${SPK}Posłuchaj</button><button class="play slow" data-play="${esc(text)}" data-slow="1" aria-label="Odsłuchaj wolno">${SNAIL}Wolniej</button></div>`;
 function opts(list,cls){return`<div class="opts ${cls||''}">${list.map((o,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd><span>${o.h}</span></button>`).join('')}</div>`}
 const cores=pl=>pl.replace(/\s*\([^)]*\)/g,'').split(' / ').map(s=>s.trim().toLowerCase());
 const clash=(a,b)=>{const c=cores(b.pl);return cores(a.pl).some(x=>c.includes(x))||norm(a.w)===norm(b.w)};
@@ -2153,7 +2165,7 @@ $('#pri').onclick=primary;
 $('#skip').onclick=()=>{if(!L)return;if(L.done){closeLesson();return}if(!L||L.phase!=='ask')return;const s=L.steps[L.i];
   if(s.t==='speak'){SP.on=false;if(DIC&&DIC.active())DIC.stop().catch(()=>{});S.mute=Date.now()+HOUR;save();next();return}
   const inp=$('#ans');if(inp){inp.disabled=true;inp.classList.add('wrong')}$$('#ls .opt').forEach(b=>b.disabled=true);answer({ok:false,skip:true,sentence:s.t==='build'||s.t==='tq'||s.t==='tline'})};
-document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){const big=p.classList.contains('spkb')?p:p.previousElementSibling?.classList.contains('spkb')?p.previousElementSibling:null;if(big){big.classList.add('talk');clearTimeout(big._t);big._t=setTimeout(()=>big.classList.remove('talk'),9000)}say(p.dataset.play,L?L.lang:S.lang,!!p.dataset.slow,null,()=>big&&big.classList.remove('talk'));return}const d=e.target.closest('[data-say]');if(d){const w=BYID[d.dataset.say];if(w)say(w.w,w.lang)}});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){const big=p.closest('.pbig')?.querySelector('.spkb')||null;if(big){big.classList.add('talk');clearTimeout(big._t);big._t=setTimeout(()=>big.classList.remove('talk'),9000)}say(p.dataset.play,L?L.lang:S.lang,!!p.dataset.slow,null,()=>big&&big.classList.remove('talk'));return}const d=e.target.closest('[data-say]');if(d){const w=BYID[d.dataset.say];if(w)say(w.w,w.lang)}});
 document.addEventListener('keydown',e=>{
   if(!$('#dlg').hidden){if(e.key==='Escape')closeDlg();return}
   if(GM&&!$('#game').hidden){gameKey(e);return}
