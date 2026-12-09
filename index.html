@@ -201,8 +201,8 @@ h2{font-size:21px;font-weight:600;margin-bottom:14px}
 .play:hover{filter:brightness(1.07)}
 .play.slow{background:var(--bg);color:var(--ink)}
 .play svg{width:20px;height:20px}
-.play.hero{width:112px;height:112px;border-radius:28px;justify-content:center;padding:0}
-.play.hero svg{width:50px;height:50px}
+.play.spkb{width:112px;height:112px;border-radius:28px;justify-content:center;padding:0}
+.play.spkb svg{width:50px;height:50px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opt{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;min-height:62px;font-size:18px;font-weight:500;background:var(--bg);transition:background .12s,border-color .12s}
 .opt:hover:not(:disabled){background:var(--surf);border-color:var(--surf2)}
@@ -341,7 +341,7 @@ h2{font-size:21px;font-weight:600;margin-bottom:14px}
 .inp{border-radius:16px;background:var(--bg)}
 .play.slow{border:1px solid var(--line)}
 .plays{align-items:center}
-.play.hero+.play.slow{width:56px;height:56px;border-radius:18px;padding:0;justify-content:center}
+.play.spkb+.play.slow{width:56px;height:56px;border-radius:18px;padding:0;justify-content:center}
 .foot{box-shadow:0 -8px 24px -18px rgba(16,18,24,.25)}
 .pri{border-radius:14px;box-shadow:0 4px 14px -6px color-mix(in srgb,var(--lc) 70%,transparent)}
 .ok .pri,.bad .pri{box-shadow:none}
@@ -627,6 +627,21 @@ select option{background:#12152a;color:var(--ink)}
 .rbar i.low{background:var(--bad)}
 .rcard{padding:28px 20px}
 @media(max-width:600px){.mem{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hang{grid-template-columns:96px minmax(0,1fr);gap:12px}.hl{min-width:22px;height:36px;font-size:20px}.kb{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.key{min-height:44px;font-size:17px}.bub{max-width:94%}.txi{width:54px;height:54px;font-size:34px}.gend .pri{flex:1}}
+/* listening button (1.10.1) */
+.plays:has(.spkb){gap:28px;margin:26px 0 20px;align-items:center}
+.play.spkb{width:112px;height:112px;border-radius:50%;padding:0;justify-content:center;position:relative;background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--lc) 45%,#fff) 0,var(--lc) 46%,var(--lcd) 100%);box-shadow:0 20px 44px -14px var(--lc),inset 0 2px 0 rgba(255,255,255,.28),inset 0 -6px 14px rgba(0,0,0,.18);transition:transform .15s,filter .15s}
+.play.spkb:hover{transform:scale(1.05);filter:brightness(1.06)}
+.play.spkb:active{transform:scale(.97)}
+.play.spkb svg{width:48px;height:48px;position:relative;z-index:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.play.spkb::before,.play.spkb::after{content:"";position:absolute;border-radius:50%;pointer-events:none;border:2px solid color-mix(in srgb,var(--lc) 60%,transparent)}
+.play.spkb::before{inset:-10px;opacity:.45}
+.play.spkb::after{inset:-22px;opacity:.18}
+.play.spkb.talk::before,.play.spkb.talk::after{animation:ring 1.3s ease-out infinite}
+.play.spkb.talk::after{animation-delay:.45s}
+@keyframes ring{0%{transform:scale(.88);opacity:.75}100%{transform:scale(1.28);opacity:0}}
+.play.spkb+.play.slow{width:56px;height:56px;border-radius:50%;padding:0;justify-content:center;background:rgba(255,255,255,.07);border:1px solid var(--gline);box-shadow:none}
+.play.spkb+.play.slow svg{width:26px;height:26px}
+.play.spkb+.play.slow:hover{background:rgba(255,255,255,.13)}
 </style>
 </head>
 <body>
@@ -1826,7 +1841,7 @@ function show(){
   const inp=ls.querySelector('input');if(inp)setTimeout(()=>inp.focus(),30);
 }
 const ready=b=>{$('#pri').disabled=!b};
-const playBtns=(text,lang,big)=>`<div class="plays"><button class="play${big?' hero':''}" data-play="${esc(text)}" aria-label="Odsłuchaj">${SPK}${big?'':'Posłuchaj'}</button><button class="play slow" data-play="${esc(text)}" data-slow="1" aria-label="Odsłuchaj wolno">${SNAIL}${big?'':'Wolniej'}</button></div>`;
+const playBtns=(text,lang,big)=>`<div class="plays"><button class="play${big?' spkb':''}" data-play="${esc(text)}" aria-label="Odsłuchaj">${SPK}${big?'':'Posłuchaj'}</button><button class="play slow" data-play="${esc(text)}" data-slow="1" aria-label="Odsłuchaj wolno">${SNAIL}${big?'':'Wolniej'}</button></div>`;
 function opts(list,cls){return`<div class="opts ${cls||''}">${list.map((o,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd><span>${o.h}</span></button>`).join('')}</div>`}
 const cores=pl=>pl.replace(/\s*\([^)]*\)/g,'').split(' / ').map(s=>s.trim().toLowerCase());
 const clash=(a,b)=>{const c=cores(b.pl);return cores(a.pl).some(x=>c.includes(x))||norm(a.w)===norm(b.w)};
@@ -2138,7 +2153,7 @@ $('#pri').onclick=primary;
 $('#skip').onclick=()=>{if(!L)return;if(L.done){closeLesson();return}if(!L||L.phase!=='ask')return;const s=L.steps[L.i];
   if(s.t==='speak'){SP.on=false;if(DIC&&DIC.active())DIC.stop().catch(()=>{});S.mute=Date.now()+HOUR;save();next();return}
   const inp=$('#ans');if(inp){inp.disabled=true;inp.classList.add('wrong')}$$('#ls .opt').forEach(b=>b.disabled=true);answer({ok:false,skip:true,sentence:s.t==='build'||s.t==='tq'||s.t==='tline'})};
-document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){say(p.dataset.play,L?L.lang:S.lang,!!p.dataset.slow);return}const d=e.target.closest('[data-say]');if(d){const w=BYID[d.dataset.say];if(w)say(w.w,w.lang)}});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-play]');if(p){const big=p.classList.contains('spkb')?p:p.previousElementSibling?.classList.contains('spkb')?p.previousElementSibling:null;if(big){big.classList.add('talk');clearTimeout(big._t);big._t=setTimeout(()=>big.classList.remove('talk'),9000)}say(p.dataset.play,L?L.lang:S.lang,!!p.dataset.slow,null,()=>big&&big.classList.remove('talk'));return}const d=e.target.closest('[data-say]');if(d){const w=BYID[d.dataset.say];if(w)say(w.w,w.lang)}});
 document.addEventListener('keydown',e=>{
   if(!$('#dlg').hidden){if(e.key==='Escape')closeDlg();return}
   if(GM&&!$('#game').hidden){gameKey(e);return}
