@@ -1,0 +1,16 @@
+{
+  "name": "Lingwa – nauka niemieckiego i angielskiego",
+  "short_name": "Lingwa",
+  "description": "Słówka, zdania, gramatyka i pisownia po niemiecku i angielsku dla Polaków.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0c1c",
+  "theme_color": "#0a0c1c",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
