@@ -1056,6 +1056,34 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 #stations button:hover .tc-w{color:rgba(255,255,255,.6)}
 @media(max-width:600px){.tc-t{margin:10px 0 2px}.tc-w{font-size:13.5px;margin-bottom:12px}}
 
+/* topic cards, editorial (2.0.2) */
+#stations{gap:14px}
+#stations button,#stations .cur button,#stations .new button{position:relative;overflow:hidden;padding:18px 20px;border-radius:18px;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.tc-n{position:absolute;right:-2px;top:-30px;font-size:112px;line-height:1;color:rgba(255,255,255,.035);pointer-events:none;letter-spacing:-.04em;transition:color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+#stations button:hover .tc-n{color:rgba(255,255,255,.07);transform:translateY(-4px)}
+#stations .cur .tc-n{color:color-mix(in srgb,var(--lc) 22%,transparent)}
+#stations .done .tc-n{color:color-mix(in srgb,var(--ok) 12%,transparent)}
+.tc-h{position:static}
+.tc-s{position:relative;z-index:1}
+.tc-h::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,255,255,.22);box-sizing:border-box}
+#stations .prog2 .tc-h::before{border-color:var(--lc);background:linear-gradient(90deg,var(--lc) 50%,transparent 50%)}
+#stations .cur .tc-h::before{border:0;background:var(--lc);box-shadow:0 0 0 4px color-mix(in srgb,var(--lc) 25%,transparent),0 0 14px var(--lc);animation:stp 2.4s ease-in-out infinite}
+#stations .done .tc-h::before{border:0;background:var(--ok)}
+@keyframes stp{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--lc) 12%,transparent),0 0 18px var(--lc)}}
+.tc-s:empty{display:none}
+.tc-t,.tc-w,.tc-f{position:relative;z-index:1}
+.tc-t{font-size:17px;margin-top:16px}
+#stations button:hover{transform:translateY(-3px);border-color:transparent;background:radial-gradient(380px circle at var(--mx,-300px) var(--my,-300px),rgba(255,255,255,.06),transparent 45%) padding-box,linear-gradient(180deg,#151518,#111114) padding-box,linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.04) 50%,color-mix(in srgb,var(--lc) 60%,transparent)) border-box;border:1px solid transparent;box-shadow:0 24px 40px -28px rgba(0,0,0,.9)}
+#stations .done button{background:radial-gradient(380px circle at var(--mx,-300px) var(--my,-300px),rgba(255,255,255,.05),transparent 45%),linear-gradient(180deg,color-mix(in srgb,var(--ok) 6%,transparent),rgba(255,255,255,.015))}
+.tc-b{height:3px}
+.tc-m{font-size:12px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:16px 0 14px;font-size:12px;letter-spacing:.02em;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px!important;height:3px!important;border-radius:2px!important}
+.legend span:last-child{margin-left:auto;font-style:italic;font-family:var(--serif);font-size:15px;letter-spacing:0}
+@media(prefers-reduced-motion:reduce){#stations .cur .tc-h::before{animation:none}}
+@media(max-width:600px){.tc-n{font-size:88px;top:-22px}.tc-t{font-size:15px}.legend span:last-child{margin-left:0}}
+
 </style>
 </head>
 <body>
