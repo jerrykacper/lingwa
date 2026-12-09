@@ -712,6 +712,55 @@ select option{background:#12152a;color:var(--ink)}
 .today .goal .meter{height:10px;background:rgba(255,255,255,.07)}
 @media(max-width:820px){.today .big{min-height:0}}
 
+/* home page polish (1.10.5) */
+.eyb{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:6px 14px;border-radius:99px;font-size:14px;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bt h1{font-size:clamp(40px,5vw,62px);font-weight:800;letter-spacing:-.02em;background:linear-gradient(100deg,#fff 30%,color-mix(in srgb,var(--lc) 45%,#fff) 70%,color-mix(in srgb,var(--vi) 50%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 22px rgba(0,0,0,.45))}
+.figs div{position:relative;padding:12px 58px 12px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));transition:transform .2s}
+.figs div:hover{transform:translateY(-2px)}
+.figs div::before{position:absolute;right:12px;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.figs div:nth-child(1)::before{content:"📖";background:linear-gradient(140deg,#4dabff,#3d5bff)}
+.figs div:nth-child(2)::before{content:"⭐";background:linear-gradient(140deg,#ffd23f,#ff8a00)}
+.figs div:nth-child(3)::before{content:"⚡";background:linear-gradient(140deg,var(--lc),var(--vi))}
+.figs b{font-weight:800}
+.rnow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.tk{display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 40%,rgba(10,12,26,.6)),rgba(10,12,26,.55));border:1px solid color-mix(in srgb,var(--lc) 50%,transparent);box-shadow:0 10px 30px -12px var(--lc);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tk em{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.14)}
+.tk>span{display:grid;line-height:1.25}
+.tk small,.tkn small{font-size:12px;color:rgba(238,240,250,.7);font-weight:600}
+.tk b{font-size:16px;color:#fff}
+.tkn{display:grid;line-height:1.25;padding:8px 14px;border-radius:14px;background:rgba(10,12,26,.45);border:1px dashed rgba(255,255,255,.2);font-size:14px;font-weight:600;color:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hic{display:inline-grid;place-items:center;width:38px;height:38px;margin-right:12px;vertical-align:middle;border-radius:12px;font-size:20px;background:linear-gradient(140deg,color-mix(in srgb,var(--lc) 55%,transparent),color-mix(in srgb,var(--vi) 45%,transparent));box-shadow:0 8px 20px -10px var(--lc),inset 0 1px 0 rgba(255,255,255,.25)}
+.today h2,.lhead h2{font-size:26px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;flex-wrap:wrap}
+.line{margin-top:8px}
+/* sidebar */
+.brand{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.brand svg{width:38px;height:38px;filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--lc) 60%,transparent))}
+.tabs{gap:4px}
+.tabs button{border-radius:14px;transition:background .15s,color .15s,transform .15s}
+.tabs button:hover{transform:translateX(3px)}
+.tabs button[aria-selected=true]{background:linear-gradient(100deg,color-mix(in srgb,var(--lc) 30%,transparent),color-mix(in srgb,var(--vi) 14%,transparent));color:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lc) 40%,transparent),0 10px 24px -14px var(--lc)}
+.tabs button[aria-selected=true] svg{color:#fff;filter:drop-shadow(0 0 6px var(--lc))}
+.tabs button[aria-selected=true]::before{display:none}
+.chip{border-radius:16px;padding:12px 14px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.chip:first-child{background:linear-gradient(135deg,rgba(255,150,40,.18),rgba(255,255,255,.02));border-color:rgba(255,150,40,.3)}
+/* topic cards */
+#stations button{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--g1,var(--lc)) 9%,transparent),rgba(255,255,255,.02) 60%);border-color:color-mix(in srgb,var(--g1,var(--lc)) 16%,var(--gline))}
+#stations button::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--g1,var(--lc)),var(--g2,var(--vi)));opacity:.55}
+#stations button:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--g1,var(--lc)) 55%,transparent);box-shadow:0 18px 34px -20px var(--g1,var(--lc))}
+#stations .tic{background:conic-gradient(var(--g1,var(--lc)) 0,var(--g2,var(--lc)) var(--p),rgba(255,255,255,.1) 0)}
+#stations .tic span{background:radial-gradient(circle at 35% 30%,#23274a,var(--night))}
+#stations .new .tic span{filter:saturate(.75)}
+#stations .new button{opacity:.88}
+#stations .cur button{border-color:color-mix(in srgb,var(--lc) 70%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--lc) 22%,transparent),rgba(255,255,255,.03) 70%);box-shadow:0 0 0 1px color-mix(in srgb,var(--lc) 40%,transparent),0 20px 40px -20px var(--lc)}
+#stations .cur button::before{opacity:1;height:4px;background:linear-gradient(90deg,var(--lc),var(--vi))}
+#stations .done button::after{content:"✓";position:absolute;right:14px;top:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;color:#0b0d1a;background:var(--ok);box-shadow:0 0 14px color-mix(in srgb,var(--ok) 60%,transparent)}
+#stations .nm b{font-size:16.5px;font-weight:700}
+@media(max-width:700px){.eyb{font-size:13px;margin-bottom:8px}.figs div{padding:8px 10px}.figs div::before{display:none}.today h2,.lhead h2{font-size:22px}.hic{width:32px;height:32px;font-size:17px}.tkn{display:none}}
+
+.flag{display:inline-block;width:22px;height:15px;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.flag.de{background:linear-gradient(#000 33.3%,#dd0000 33.3% 66.6%,#ffce00 66.6%)}
+.flag.en{background:linear-gradient(transparent 40%,#c8102e 40% 60%,transparent 60%),linear-gradient(90deg,transparent 43%,#c8102e 43% 57%,transparent 57%),linear-gradient(transparent 30%,#fff 30% 70%,transparent 70%),linear-gradient(90deg,transparent 36%,#fff 36% 64%,transparent 64%),#012169}
+
 </style>
 </head>
 <body>
@@ -743,7 +792,7 @@ select option{background:#12152a;color:var(--ink)}
 <main class="mainc">
   <header class="band">
     <div class="wrap bandin">
-      <div class="bt"><h1 id="h1">Niemiecki</h1><p id="sub"></p></div>
+      <div class="bt"><span class="eyb" id="eyb"></span><h1 id="h1">Niemiecki</h1><p id="sub"></p></div>
       <dl class="figs">
         <div><dt>poznane słowa</dt><dd><b id="f-seen">0</b><span id="f-tot">/ 0</span></dd></div>
         <div><dt>opanowane</dt><dd><b id="f-mast">0</b></dd></div>
@@ -756,7 +805,7 @@ select option{background:#12152a;color:var(--ink)}
   <section id="v-learn" class="view wrap">
     <div class="grid">
       <section class="today" aria-label="Dziś">
-        <h2>Dziś <small id="today-d"></small></h2>
+        <h2><span class="hic" aria-hidden="true">☀️</span>Dziś <small id="today-d"></small></h2>
         <div class="vwarn" id="vwarn" hidden></div>
         <button class="big" id="go"><span class="goemo" id="go-e" aria-hidden="true"></span><span class="gol">Ucz się dalej</span><small id="go-s"></small><span class="gop"><i id="go-p"></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
         <div class="acts">
@@ -777,7 +826,7 @@ select option{background:#12152a;color:var(--ink)}
         <p class="keys">W lekcji: 1–4 wybór, Enter dalej, Spacja odsłuch, Esc wyjście.</p>
       </section>
       <section class="line" aria-label="Twoja linia">
-        <div class="lhead"><h2>Twoja linia</h2><div class="lines" id="lines" aria-label="Linie tematów"></div></div>
+        <div class="lhead"><h2><span class="hic" aria-hidden="true">🚇</span>Twoja linia</h2><div class="lines" id="lines" aria-label="Linie tematów"></div></div>
         <p class="line-d" id="line-d"></p>
         <div class="legend"><span><i style="background:color-mix(in srgb,var(--lc) 38%,var(--surf2))"></i>poznane</span><span><i style="background:var(--lc)"></i>opanowane</span><span>Kliknij stację, żeby ćwiczyć ten temat.</span></div>
         <ol id="stations"></ol>
@@ -1665,6 +1714,7 @@ function render(){
   $('#l-de').setAttribute('aria-pressed',lang==='de');$('#l-en').setAttribute('aria-pressed',lang==='en');
   const sn=seen(lang).length,tot=W[lang].length,sk=streak(),tx=todayXP();
   $('#h1').textContent=Lg.name;
+  {const h=new Date().getHours(),g=lang==='de'?(h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend'):(h<12?'Good morning':h<18?'Good afternoon':'Good evening');$('#eyb').innerHTML=`<i class="flag ${lang}" aria-hidden="true"></i>${g}!`}
   $('#sub').textContent=`${ulist(lang).length} tematów, ${tot} słów i ${SENT[lang].length} zdań do nauki`;
   $('#f-seen').textContent=sn;$('#f-tot').textContent='/ '+tot;$('#f-mast').textContent=W[lang].filter(w=>lvl(w)>=4).length;
   $('#f-xp').textContent=tx;$('#f-goal').textContent='/ '+S.goal;
@@ -1672,7 +1722,7 @@ function render(){
    $('#route').innerHTML=`<i class="rl"></i>`+us.map((u,i)=>{const ws=W[lang].filter(w=>w.u===u),s=ws.filter(st).length,c=u===cu&&s<ws.length?'c':s===ws.length&&s?'d':s?'p':'';
      if(u===cu)nx=us[i+1];return`<span class="rs ${c}" style="--p:${ws.length?s/ws.length*100:0}%" title="${esc(UNITS[u])}"></span>`}).join('');
    const di=us.findIndex(u=>u===cu);const pct=us.length>1?Math.max(0,di)/(us.length-1)*100:0;$('#route').style.setProperty('--r',pct+'%');
-   $('#rnow').innerHTML=`<b>Linia ${esc(ln)}</b> · stacja ${di+1} z ${us.length}: <b>${esc(UNITS[cu])}</b>${nx!=null?` · następna: ${esc(UNITS[nx])}`:''}`}
+   $('#rnow').innerHTML=`<span class="tk"><em aria-hidden="true">${topicIcon(cu)}</em><span><small>Linia ${esc(ln)} · stacja ${di+1} z ${us.length}</small><b>${esc(UNITS[cu])}</b></span></span>${nx!=null?`<span class="tkn"><small>następna</small>${esc(UNITS[nx])}</span>`:''}`}
   $('#streak').textContent=sk;$('#streak-l').textContent=plur(sk,'dzień','dni','dni');
   $('#today').textContent=tx;$('#goalv').textContent=S.goal;
   const C=2*Math.PI*14,f=Math.min(1,tx/S.goal);$('#ringf').setAttribute('stroke-dasharray',`${(f*C).toFixed(1)} ${C.toFixed(1)}`);
@@ -1699,10 +1749,10 @@ function renderLearn(){
   const ln=curLine();
   $('#lines').innerHTML=LINES.map(g=>{const us=new Set(ulist(lang).filter(u=>GROUP[u]===g));if(!us.size)return'';const ws=W[lang].filter(w=>us.has(w.u)),pc=Math.round(ws.filter(st).length/Math.max(1,ws.length)*100),[g1,g2]=LINE_G[g];
     return`<button class="lc" data-line="${g}" aria-pressed="${g===ln}" style="--g1:${g1};--g2:${g2}"><span class="fl" aria-hidden="true">${LINE_ART[g].map((e,i)=>`<i style="--k:${i}">${e}</i>`).join('')}</span><span class="ltx"><b>${g}</b><small>${esc(LINE_D[g])}</small><span class="lmeta">${us.size} tematów · ${ws.length} słów · ${pc}%</span></span><span class="lbar"><i style="width:${pc}%"></i></span></button>`}).join('');
-  $('#line-d').textContent=LINE_D[ln];
+  $('#line-d').textContent=LINE_D[ln];{const[g1,g2]=LINE_G[ln];const so=$('#stations');so.style.setProperty('--g1',g1);so.style.setProperty('--g2',g2)}
   $('#stations').innerHTML=ulist(lang).filter(u=>GROUP[u]===ln).map((u,ix)=>{const name=UNITS[u];
     const ws=W[lang].filter(w=>w.u===u),s=ws.filter(st).length,m=ws.filter(w=>lvl(w)>=4).length;
-    const cls=u===cu&&s<ws.length?'cur':s===ws.length?'done':'';
+    const cls=u===cu&&s<ws.length?'cur':s===ws.length?'done':s?'':'new';
     return`<li class="${cls}" style="--i:${ix}"><button data-u="${u}" aria-label="${esc(name)}: ${s} z ${ws.length} poznanych"><span class="tic" style="--p:${s/ws.length*100}%"><span aria-hidden="true">${topicIcon(u)}</span></span><span class="nm"><b>${esc(name)}</b><small>${s}/${ws.length} poznane · ${m} opanowane</small>${cls==='cur'?'<span class="here">tu jesteś</span>':''}</span><span class="pb"><i style="width:${s/ws.length*100}%"></i><i class="m" style="width:${m/ws.length*100}%"></i></span></button></li>`}).join('');
 }
 function renderSpell(){
