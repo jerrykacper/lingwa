@@ -1022,6 +1022,40 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 
 @media(max-width:700px){.band{background:linear-gradient(180deg,rgba(9,9,11,.05) 0%,rgba(9,9,11,.55) 26%,rgba(9,9,11,.94) 46%,#09090b 62%),var(--city) 70% top/auto 56% no-repeat,#09090b}.bandin{padding-top:150px}.today .big{min-height:150px}}
 
+/* topic cards (2.0.1) */
+#stations{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+#stations button,#stations .cur button,#stations .new button{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:16px 18px 16px;border-radius:16px}
+#stations .done button::after{display:none}
+.tc-h{display:flex;align-items:center;gap:10px;min-height:22px}
+.tc-n{font-family:var(--serif);font-size:22px;line-height:1;color:rgba(255,255,255,.28);letter-spacing:.01em;transition:color .2s}
+.tc-s{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:99px;color:var(--mut);background:rgba(255,255,255,.05)}
+.tc-go{margin-left:auto;color:var(--mut);opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
+#stations button:hover .tc-go{opacity:1;transform:none}
+#stations button:hover .tc-n{color:rgba(255,255,255,.6)}
+.tc-t{display:block;margin:14px 0 18px;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:var(--ink);min-height:2.6em}
+.tc-f{display:grid;gap:8px;margin-top:auto}
+.tc-b{position:relative;height:4px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.tc-b i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:color-mix(in srgb,var(--lc) 55%,#3a3a3f)}
+.tc-b i.m{background:linear-gradient(90deg,var(--lc),var(--lc2))}
+.tc-m{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tc-m em{font-style:normal;font-weight:600;color:rgba(255,255,255,.4)}
+#stations .new .tc-t{color:rgba(237,237,239,.78)}
+#stations .cur .tc-n{color:var(--lt)}
+#stations .cur .tc-s{color:#fff;background:linear-gradient(135deg,var(--lc),var(--lc2))}
+#stations .cur .tc-b i:first-child{background:linear-gradient(90deg,var(--lc),var(--lc2))}
+#stations .cur .tc-m em{color:var(--lt)}
+#stations .prog2 .tc-s{color:var(--lt);background:color-mix(in srgb,var(--lc) 14%,transparent)}
+#stations .prog2 .tc-m em{color:var(--ink)}
+#stations .done .tc-s{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+#stations .done .tc-b i{background:var(--ok)}
+#stations .done .tc-m em{color:var(--ok)}
+@media(max-width:600px){#stations{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#stations button{padding:14px}.tc-t{font-size:14.5px;margin:10px 0 14px}.tc-m span{display:none}.tc-m{justify-content:flex-end}.tc-s{font-size:9.5px;padding:3px 6px}}
+
+.tc-t{margin:14px 0 4px;min-height:0}
+.tc-w{display:block;margin-bottom:18px;font-size:13px;color:rgba(255,255,255,.38);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:.005em}
+#stations button:hover .tc-w{color:rgba(255,255,255,.6)}
+@media(max-width:600px){.tc-t{margin:10px 0 2px}.tc-w{font-size:13.5px;margin-bottom:12px}}
+
 </style>
 </head>
 <body>
@@ -2014,7 +2048,8 @@ function renderLearn(){
   $('#stations').innerHTML=ulist(lang).filter(u=>GROUP[u]===ln).map((u,ix)=>{const name=UNITS[u];
     const ws=W[lang].filter(w=>w.u===u),s=ws.filter(st).length,m=ws.filter(w=>lvl(w)>=4).length;
     const cls=u===cu&&s<ws.length?'cur':s===ws.length?'done':s?'':'new';
-    return`<li class="${cls}" style="--i:${ix}"><button data-u="${u}" aria-label="${esc(name)}: ${s} z ${ws.length} poznanych"><span class="tic" style="--p:${s/ws.length*100}%"><span aria-hidden="true">${topicIcon(u)}</span></span><span class="nm"><b>${esc(name)}</b><small>${s}/${ws.length} poznane · ${m} opanowane</small>${cls==='cur'?'<span class="here">tu jesteś</span>':''}</span><span class="pb"><i style="width:${s/ws.length*100}%"></i><i class="m" style="width:${m/ws.length*100}%"></i></span></button></li>`}).join('');
+    const pc=Math.round(s/ws.length*100),stt=cls==='cur'?'Tu jesteś':s===ws.length?'Ukończone':s?'W trakcie':'';
+    return`<li class="${cls}${s&&cls!=='cur'&&s<ws.length?' prog2':''}" style="--i:${ix}"><button data-u="${u}" aria-label="${esc(name)}: ${s} z ${ws.length} poznanych"><span class="tc-h"><span class="tc-n">${String(ix+1).padStart(2,'0')}</span>${stt?`<span class="tc-s">${stt}</span>`:''}<span class="tc-go" aria-hidden="true">→</span></span><b class="tc-t">${esc(name)}</b><span class="tc-w">${ws.slice(0,3).map(w=>esc(w.w)).join(' · ')}</span><span class="tc-f"><span class="tc-b"><i style="width:${pc}%"></i><i class="m" style="width:${m/ws.length*100}%"></i></span><span class="tc-m"><span>${s} / ${ws.length} słów${m?` · ${m} opanowane`:''}</span><em>${pc}%</em></span></span></button></li>`}).join('');
 }
 function renderSpell(){
   const lang=S.lang,sn=seen(lang),sp=S.sp||{},v=hasVoice(lang);
