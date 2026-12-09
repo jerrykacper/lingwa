@@ -653,6 +653,35 @@ select option{background:#12152a;color:var(--ink)}
 .pbw .play.slow{width:64px;height:64px;margin-top:30px;border-radius:50%;padding:0;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid var(--gline);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 10px 24px -14px rgba(0,0,0,.8);transition:transform .15s,background .15s}
 .pbw .play.slow:hover{transform:scale(1.06);background:rgba(255,255,255,.14)}
 .pbw .play.slow svg{width:28px;height:28px}
+/* new word card (1.10.3) */
+.plays:not(.pbig) .play:not(.slow){border-radius:99px;padding:10px 20px;background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 80%,#fff) -30%,var(--lc) 40%,color-mix(in srgb,var(--lc) 60%,var(--vi)));box-shadow:0 12px 26px -12px var(--lc),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,filter .15s}
+.plays:not(.pbig) .play.slow{border-radius:99px;padding:10px 18px;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--gline);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.plays:not(.pbig) .play:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.mean{margin:22px auto 0;max-width:440px}
+.peekb{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:14px 18px;border-radius:18px;border:1px solid color-mix(in srgb,var(--lc) 35%,var(--gline));background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 16%,transparent),color-mix(in srgb,var(--vi) 12%,transparent));color:var(--ink);min-height:0;transition:transform .15s,border-color .15s,background .15s}
+.peekb:hover{transform:translateY(-2px);border-color:var(--lt)}
+.pki{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--lc),var(--vi));box-shadow:0 8px 18px -8px var(--lc)}
+.pki svg{width:22px;height:22px}
+.pkt{display:grid;gap:2px}
+.pkt b{font-size:17px}
+.pkt small{color:var(--mut);font-size:13px;font-weight:500}
+.mval{font-size:clamp(24px,4vw,32px);font-weight:700;line-height:1.2;padding:12px 18px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--ok) 18%,transparent),transparent);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);color:var(--ink);animation:mpop .4s}
+.artc{--ac:var(--lt);display:inline-flex;align-items:center;gap:12px;margin:16px auto 0;padding:8px 16px 8px 8px;border-radius:16px;text-align:left;background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+.artc.der{--ac:var(--der)}.artc.die{--ac:var(--die)}.artc.das{--ac:var(--das)}
+.artc b{min-width:52px;height:38px;padding:0 10px;display:grid;place-items:center;border-radius:11px;background:var(--ac);color:#0b0d1a;font-size:17px}
+.artc span{display:grid;font-weight:600;font-size:15px}
+.artc small{color:var(--mut);font-weight:500;font-size:12.5px}
+.ex2{margin-top:22px;padding:16px 18px;border-radius:18px;text-align:left;background:rgba(255,255,255,.04);border:1px solid var(--gline);position:relative}
+.ex2::before{content:"„";position:absolute;right:16px;top:-8px;font-size:72px;line-height:1;color:color-mix(in srgb,var(--lc) 35%,transparent);font-family:Georgia,serif}
+.exh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.exh span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lt)}
+.exp{width:32px;height:32px;min-height:0;border-radius:50%;display:grid;place-items:center;color:var(--lt);background:color-mix(in srgb,var(--lc) 16%,transparent)}
+.exp svg{width:17px;height:17px}
+.exp:hover{background:color-mix(in srgb,var(--lc) 28%,transparent)}
+.ex2 p{margin:0;font-size:18px;font-weight:600;line-height:1.4}
+.ex2 small{display:block;margin-top:6px;color:var(--mut);font-size:15px}
+.ex2 small[hidden],.mval[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -1875,7 +1904,7 @@ const R={
     const c=L.check;L.check=()=>{const r=c();if(r){r.sentence=true;if(e.why)r.note=e.why}return r}},
   pic(s,ls){const w=s.w,all=shuffle([w,...edistract(w,3)]);choice(s,ls,{kind:KIND.pic,card:`<div class="card"><div class="bigemo" aria-hidden="true">${emo(w)}</div></div>`},all.map(x=>({h:wHtml(x)})),all.indexOf(w))},
   wpic(s,ls){const w=s.w,all=shuffle([w,...edistract(w,3)]);choice(s,ls,{kind:KIND.wpic,cls:'pics',card:`<div class="card"><div class="word">${wHtml(w)}</div>${playBtns(w.w,w.lang)}</div>`},all.map(x=>({h:`<span class="oemo" aria-label="${esc(x.pl)}">${emo(x)}</span>`})),all.indexOf(w));if(S.auto)say(w.w,w.lang)},
-  intro(s,ls){const w=s.w;ls.innerHTML=`<p class="kind">${KIND.intro} · ${esc(UNITS[w.u])}</p><div class="card">${emo(w)?`<div class="bigemo sm" aria-hidden="true">${emo(w)}</div>`:''}<div class="word">${wHtml(w)}</div>${playBtns(w.w,w.lang)}<div class="pl"><button class="peekb" id="peekb">Posłuchaj, zgadnij znaczenie i kliknij, żeby sprawdzić</button><span class="pk" hidden>${esc(w.pl)}</span></div>${w.art?`<span class="tip">„${w.art}” = rodzaj ${w.art==='der'?'męski':w.art==='die'?'żeński':'nijaki'}. Ucz się słowa zawsze z rodzajnikiem.</span>`:''}<div class="ex">${esc(w.ex)}<small class="pk" hidden>${esc(w.expl)}</small></div></div>`;
+  intro(s,ls){const w=s.w;ls.innerHTML=`<p class="kind">${KIND.intro} · ${esc(UNITS[w.u])}</p><div class="card">${emo(w)?`<div class="bigemo sm" aria-hidden="true">${emo(w)}</div>`:''}<div class="word">${wHtml(w)}</div>${playBtns(w.w,w.lang)}<div class="mean"><button class="peekb" id="peekb"><span class="pki" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="pkt"><b>Pokaż znaczenie</b><small>Najpierw posłuchaj i spróbuj zgadnąć</small></span></button><div class="pk mval" hidden>${esc(w.pl)}</div></div>${w.art?`<div class="artc ${w.art}"><b>${w.art}</b><span>rodzaj ${w.art==='der'?'męski':w.art==='die'?'żeński':'nijaki'}<small>Ucz się słowa zawsze razem z rodzajnikiem</small></span></div>`:''}${w.ex&&w.ex!==w.w?`<div class="ex2"><div class="exh"><span>Przykład</span><button class="exp" data-play="${esc(w.ex)}" aria-label="Odsłuchaj przykład">${SPK}</button></div><p>${esc(w.ex)}</p><small class="pk" hidden>${esc(w.expl)}</small></div>`:''}</div>`;
     $('#peekb').onclick=reveal;
     if(!S.w[w.id]){S.w[w.id]={l:0,d:Date.now(),c:0,x:0};save()}
     if(S.auto)say(w.w,w.lang)},
